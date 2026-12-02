@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOIR — Music</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">n.</span><span>NOIR</span></div>
+    <div class="nav-label">MENU</div>
+    <button class="nav active" data-view="home">⌂ <span>Главная</span></button>
+    <button class="nav" data-view="library">▤ <span>Моя библиотека</span></button>
+    <button class="nav" data-view="playlists">▧ <span>Плейлисты</span></button>
+    <button class="nav" data-view="favorites">♡ <span>Избранное</span></button>
+    <div class="side-bottom"><div class="tiny-label">YOUR SPACE</div><p>Твоя музыка.<br>Твои правила.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb">Главная</div>
+      <div class="top-actions"><span class="status-dot"></span><span>Личная библиотека</span><button class="icon-btn" id="openUpload" title="Добавить музыку">＋</button></div>
+    </header>
+    <section class="content">
+      <div id="homeView">
+        <div class="welcome"><div><div class="eyebrow">YOUR PERSONAL MUSIC SPACE</div><h1>Слушай <em>своё.</em></h1><p>Музыка, собранная в одном месте.</p></div>
+          <button class="primary" id="heroAdd">＋ Добавить музыку</button></div>
+        <div class="section-head"><div><div class="eyebrow">COLLECTION</div><h2>Недавно добавленные</h2></div><button class="text-btn" data-go="library">Вся библиотека ↗</button></div>
+        <div class="track-grid" id="recentGrid"></div>
+        <div class="section-head playlist-head"><div><div class="eyebrow">MADE BY YOU</div><h2>Твои плейлисты</h2></div><button class="text-btn" id="createPlaylist">＋ Новый плейлист</button></div>
+        <div class="playlist-grid" id="homePlaylists"></div>
+      </div>
+      <div id="libraryView" class="hidden">
+        <div class="page-title"><div class="eyebrow">ALL YOUR MUSIC</div><h1>Библиотека</h1><p>Все треки в одном месте.</p></div>
+        <div class="toolbar"><input id="search" placeholder="Поиск по названию или исполнителю…"><button class="primary" id="libraryAdd">＋ Добавить</button></div>
+        <div class="track-list" id="libraryList"></div>
+      </div>
+      <div id="playlistsView" class="hidden">
+        <div class="page-title"><div class="eyebrow">CURATED BY YOU</div><h1>Плейлисты</h1><p>Собирай музыку под любое настроение.</p></div>
+        <div class="playlist-grid" id="playlistGrid"></div>
+      </div>
+      <div id="favoritesView" class="hidden">
+        <div class="page-title"><div class="eyebrow">YOUR FAVORITES</div><h1>Избранное</h1><p>Композиции, к которым хочется возвращаться.</p></div>
+        <div class="track-list" id="favoriteList"></div>
+      </div>
+      <div id="playlistDetail" class="hidden">
+        <button class="text-btn back" id="backPlaylists">← Все плейлисты</button>
+        <div class="page-title"><div class="eyebrow">PLAYLIST</div><h1 id="playlistName"></h1></div>
+        <div class="track-list" id="playlistTrackList"></div>
+      </div>
+      <div id="nowPlayingView" class="hidden now-playing">
+        <button class="text-btn back" id="backFromNow">← Назад</button>
+        <div class="now-layout"><div class="now-art-wrap"><img id="bigCover" src="" alt=""><div class="art-caption">NOW PLAYING</div></div>
+          <div class="lyrics-panel"><div class="eyebrow">LYRICS</div><h2 id="lyricsTitle">Текст песни</h2><div id="lyricsBox" class="lyrics-box"><p class="muted">Добавь файл .lrc, чтобы видеть синхронизированный текст.</p></div></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="player">
+  <div class="playing-meta"><img id="miniCover" src="" alt=""><div><b id="miniTitle">Выбери трек</b><span id="miniArtist">NOIR Music</span></div><button id="likeCurrent" class="heart">♡</button></div>
+  <div class="controls"><div class="control-buttons"><button id="prev" class="control">|◀</button><button id="play" class="play-btn">▶</button><button id="next" class="control">▶|</button></div><div class="progress-row"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div></div>
+  <div class="right-controls"><button id="showLyrics" class="lyrics-toggle">♫ Текст</button><span>VOL</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div>
+  <audio id="audio"></audio>
+</footer>
+
+<div class="modal hidden" id="uploadModal"><div class="modal-card"><button class="close" id="closeUpload">×</button><div class="eyebrow">ADD TO YOUR LIBRARY</div><h2>Новая музыка</h2>
+  <div class="tabs"><button class="tab active" data-tab="localForm">Файл с устройства</button><button class="tab" data-tab="onlineForm">Интернет-ссылка</button></div>
+  <form id="localForm">
+    <label>Аудиофайл *<input type="file" name="audio" accept="audio/*" required></label>
+    <div class="two"><label>Название<input name="title" placeholder="Название трека"></label><label>Исполнитель<input name="artist" placeholder="Исполнитель"></label></div>
+    <label>Альбом<input name="album" placeholder="Название альбома"></label>
+    <label>Обложка<input type="file" name="cover" accept="image/*"></label>
+    <label>Текст песни (.lrc)<input type="file" name="lyrics" accept=".lrc,.txt"></label>
+    <button class="primary full" type="submit">Добавить в библиотеку</button>
+  </form>
+  <form id="onlineForm" class="hidden">
+    <label>Прямая ссылка на аудио *<input name="url" type="url" placeholder="https://example.com/audio.mp3" required></label>
+    <div class="two"><label>Название<input name="title" required></label><label>Исполнитель<input name="artist"></label></div>
+    <label>Альбом<input name="album"></label><label>URL обложки<input name="cover_url" type="url" placeholder="https://..."></label>
+    <p class="hint">Подойдут прямые ссылки на аудиофайлы или разрешённые потоки. Обычные ссылки на страницы YouTube/Spotify не являются аудиоссылками.</p>
+    <button class="primary full" type="submit">Добавить ссылку</button>
+  </form>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
